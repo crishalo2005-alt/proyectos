@@ -1,0 +1,24 @@
+name: Verificación remota
+
+on:
+  workflow_dispatch:
+    inputs:
+      nota:
+        description: 'Nota opcional para esta ejecución'
+        required: false
+        default: 'Revisión desde móvil'
+  push:
+    branches: [ main ]
+
+jobs:
+  resumen:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Mostrar estructura del repositorio
+        run: |
+          echo "Nota: ${{ github.event.inputs.nota || 'Push automático' }}"
+          echo "=== Carpetas activas ==="
+          find . -maxdepth 2 -not -path '*/.*' | sort
